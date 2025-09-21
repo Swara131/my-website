@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TransitTracker</title>
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span class="icon">📖</span> TransitTracker
+        </div>
+        <div class="icons">
+            <span class="icon moon">🌙</span>
+            <span class="icon admin" onclick="toggleAdminPanel()">🛡️ Admin</span>
+            <span class="icon settings">⚙️</span>
+        </div>
+    </header>
+    <div class="live-updates">
+        <span>📡 Live updates active</span>
+    </div>
+    <div class="tracker-header">
+        <h2>🚍 Live Bus Tracker</h2>
+        <span>Zoom: 13</span>
+        <span id="bus-count">4 buses</span>
+    </div>
+    <div class="controls">
+        <button class="icon-btn">+</button>
+        <button class="icon-btn">-</button>
+        <button class="icon-btn">➤</button>
+        <button class="icon-btn">≡</button>
+        <button class="tab active">Buses</button>
+        <button class="tab">Stops</button>
+        <button class="tab">Routes</button>
+    </div>
+    <div class="map">
+        <!-- Simulated bus positions -->
+        <div class="bus green" style="top: 40%; left: 20%;">45</div>
+        <div class="bus green" style="top: 20%; left: 80%;">89</div>
+        <div class="bus orange" style="top: 60%; left: 10%;">23</div>
+        <div class="bus blue" style="top: 50%; left: 50%;"></div>
+        <div class="bus green" style="top: 80%; left: 70%;">12</div>
+        <!-- Simulated stops (dark dots) -->
+        <div class="stop" style="top: 15%; left: 30%;"></div>
+        <div class="stop" style="top: 25%; left: 40%;"></div>
+        <div class="stop" style="top: 35%; left: 50%;"></div>
+        <div class="stop" style="top: 45%; left: 60%;"></div>
+        <div class="stop" style="top: 55%; left: 70%;"></div>
+        <div class="stop" style="top: 65%; left: 80%;"></div>
+        <div class="stop" style="top: 75%; left: 90%;"></div>
+        <div class="stop" style="top: 85%; left: 20%;"></div>
+        <div class="stop" style="top: 95%; left: 30%;"></div>
+    </div>
+    <div class="search-section">
+        <input type="text" id="search-input" placeholder="Search buses...">
+        <button onclick="searchBuses()">🔍 Search</button>
+        <div id="search-results"></div>
+    </div>
+    <div class="alerts-section">
+        <h3>Alerts & Queries</h3>
+        <textarea id="alert-query" placeholder="Enter your query or alert..."></textarea>
+        <button onclick="submitAlert()">Submit</button>
+        <div id="alerts-list"></div>
+    </div>
+    <div class="routes-section">
+        <div class="route-card">
+            <h3>Route 45</h3>
+            <p>to Oak Avenue</p>
+            <span class="status on-time">On Time</span>
+            <p>Currently at: Central Station</p>
+            <p>Next: University Campus</p>
+            <p>Arrives: 11:57 pm</p>
+            <p class="crowd high">👥 High</p>
+            <button class="track-btn" onclick="trackBus(45)">Track This Bus</button>
+        </div>
+        <div class="route-card">
+            <h3>Route 89</h3>
+            <p>to University Campus</p>
+            <span class="status on-time">On Time</span>
+            <p>Currently at: Shopping Mall</p>
+            <p>Next: City Hall</p>
+            <p>Arrives: 12:04 am</p>
+            <p class="crowd medium">👥 Medium</p>
+            <button class="track-btn" onclick="trackBus(89)">Track This Bus</button>
+        </div>
+    </div>
+    <div id="admin-panel" class="admin-panel hidden">
+        <h3>Admin Panel</h3>
+        <p>Transport Officer: Send updates</p>
+        <textarea id="admin-message" placeholder="Enter message to send..."></textarea>
+        <button onclick="sendAdminMessage()">Send</button>
+        <div id="admin-sent"></div>
+        <div class="management-dashboard">
+            <h3>Transport Management Dashboard</h3>
+            <div class="dashboard-options">
+                <button class="dashboard-tab active" onclick="showSection('fleet')">Fleet Management</button>
+                <button class="dashboard-tab" onclick="showSection('alerts')">Send Alerts</button>
+                <button class="dashboard-tab" onclick="showSection('analytics')">Analytics</button>
+            </div>
+            <div id="fleet-section" class="dashboard-section">
+                <h4>+ Add New Bus</h4>
+                <form id="add-bus-form">
+                    <label>Route Number</label>
+                    <input type="text" placeholder="e.g., 12" name="routeNumber">
+                    <label>Destination</label>
+                    <input type="text" placeholder="e.g., Downtown" name="destination">
+                    <label>Driver Name</label>
+                    <input type="text" placeholder="Driver's full name" name="driverName">
+                    <label>Capacity</label>
+                    <input type="number" placeholder="50" name="capacity">
+                    <button type="button" onclick="saveBus()">Save</button>
+                </form>0
+    </div>
+    <div id="settings-panel" class="settings-panel hidden">
+        <div class="settings-option active">📍 Live Map</div>
+        <div class="settings-option">🔍 Search Buses</div>
+        <div class="settings-option">🔔 Alerts <span class="alert-count">3</span></div>
+        <div class="settings-option">🛡️ Admin Panel</div>
+    </div>
+     <div class="bus-card">
+    <div class="header">
+      <h2>Route 45</h2>
+      <span class="status on-time"><i class="fa-regular fa-clock"></i> On Time</span>
+    </div>
+    <p class="sub">to Oak Avenue</p>
+
+    <ul class="info">
+      <li><i class="fa-solid fa-location-dot"></i> Currently at: <strong>Central Station</strong></li>
+      <li><i class="fa-solid fa-map-pin"></i> Next: <strong>University Campus</strong></li>
+      <li><i class="fa-regular fa-clock"></i> Arrives: <strong>11:57 pm</strong>
+        <span class="load high"><i class="fa-solid fa-user-group"></i> High</span>
+      </li>
+    </ul>
+
+    <button class="track-btn">Track This Bus</button>
+  </div>
+
+  <!-- Card 2 -->
+  <div class="bus-card">
+    <div class="header">
+      <h2>Route 89</h2>
+      <span class="status on-time"><i class="fa-regular fa-clock"></i> On Time</span>
+    </div>
+    <p class="sub">to University Campus</p>
+
+    <ul class="info">
+      <li><i class="fa-solid fa-location-dot"></i> Currently at: <strong>Shopping Mall</strong></li>
+      <li><i class="fa-solid fa-map-pin"></i> Next: <strong>City Hall</strong></li>
+      <li><i class="fa-regular fa-clock"></i> Arrives: <strong>12:04 am</strong>
+        <span class="load medium"><i class="fa-solid fa-user-group"></i> Medium</span>
+      </li>
+    </ul>
+
+    <button class="track-btn">Track This Bus</button>
+  </div>
+  <!-- Dark Mode Toggle -->
+<button id="modeToggle" class="toggle-btn">
+  🌙 Dark
+</button>
+<!-- Settings Button -->
+<button id="settingsBtn" class="settings-btn">⚙️ Settings</button>
+
+<!-- Settings Panel -->
+<div id="settings-panel" class="settings hidden">
+  <h3>Settings</h3>
+  <ul>
+    <li data-section="liveMap">Live Map</li>
+    <li data-section="searchBuses">Search Buses</li>
+    <li data-section="alerts">Alerts</li>
+    <li data-section="adminPanel">Admin Panel</li>
+  </ul>
+</div>
+
+<!-- Main Sections -->
+<div id="liveMap"  class="section">[Live Map Content]</div>
+<div id="searchBuses" class="section hidden">[Search Buses Content]</div>
+<div id="alerts" class="section hidden">[Alerts Content]</div>
+<div id="adminPanel" class="section hidden">[Admin Panel Content]</div>
+
+
+
+    <script src="index.js"></script>
+</body>
+</html>
